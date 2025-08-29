@@ -1,0 +1,2 @@
+# DotNetCLIDemo
+CLI demo app
