@@ -118,6 +118,44 @@ This README provides a quick reference for initializing a new .NET project with 
 
 ---
 
+## Publishing .NET Applications
+
+To publish your .NET application, you can use the following command:
+
+```bash
+dotnet publish -p:PublishSingleFile=true -r win-x64 --self-contained false
+```
+
+### Explanation:
+
+- `-p:PublishSingleFile=true`  
+  Publishes the application as a single executable file.
+
+- `-r win-x64`  
+  Specifies the target runtime. In this example, it will build for Windows 64-bit systems.
+
+- `--self-contained false`  
+  Publishes the app as framework-dependent, which means the target machine *must* have the .NET runtime installed for the app to run.
+
+#### Self-Contained vs Framework-Dependent
+
+- **Framework-Dependent (`--self-contained false`):**  
+  The published app does *not* include the .NET runtime. Only your application files are published. Requires the .NET runtime to be installed on the target machine.
+
+- **Self-Contained (`--self-contained true`):**  
+  The published app *includes* everything needed to run (your app plus the .NET runtime), so it can run on machines without .NET installed. The result is a larger, standalone .exe file.
+
+### Debug Symbols (.pdb files)
+
+- `.pdb` files are generated during build/publish and contain debug symbols.
+- These help with debugging and allow you to attach a debugger (even in production), but are *not required* for running the application.
+
+---
+
+**Tip:**  
+If you want your app to run on any computer regardless of whether .NET is installed, use `--self-contained true`. If you prefer a smaller publish size and know the target system has .NET installed, stick with `--self-contained false`.
+
+
 ## Notes
 
 - Adding references: The class library does not know about your console app by default. You must reference the class library from the app using `dotnet add reference`.
